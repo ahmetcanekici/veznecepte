@@ -16,9 +16,8 @@ class WelcomeRoleScreen extends ConsumerWidget {
     UserRole role,
   ) async {
     HapticFeedback.lightImpact();
-    final settings = ref.read(appSettingsProvider);
 
-    if (role.isAdmin && settings.pinLockEnabled) {
+    if (role.isAdmin) {
       final verified = await showAdminPinVerifyDialog(context, ref);
       if (!verified) return;
     }
@@ -175,9 +174,7 @@ class WelcomeRoleScreen extends ConsumerWidget {
                   _RoleSelectionCard(
                     title: s.adminRoleTitle,
                     subtitle: s.adminRoleSubtitle,
-                    badgeText: settings.pinLockEnabled
-                        ? s.trEn('PIN Korumalı (1234)', 'PIN Locked (1234)')
-                        : s.trEn('Tam Yetki • Tek Tık', 'Full Access • 1-Tap'),
+                    badgeText: s.trEn('Şifre Korumalı', 'PIN Protected'),
                     accentColor: AppColors.primary,
                     icon: Icons.admin_panel_settings_rounded,
                     highlights: [
@@ -207,48 +204,6 @@ class WelcomeRoleScreen extends ConsumerWidget {
                       s.trEn('Maliyet & Kâr Gizli', 'Costs & Profit Hidden'),
                     ],
                     onTap: () => _handleSelectRole(context, ref, UserRole.staff),
-                  ),
-                  const SizedBox(height: 18),
-
-                  // Optional PIN Lock Quick Switch right on Welcome Screen
-                  Card(
-                    child: SwitchListTile.adaptive(
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 2,
-                      ),
-                      secondary: const Icon(
-                        Icons.pin_outlined,
-                        color: AppColors.primary,
-                      ),
-                      title: Text(
-                        s.trEn(
-                          'Yönetici Girişinde 4 Haneli PIN İste',
-                          'Require 4-Digit PIN for Admin Login',
-                        ),
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      subtitle: Text(
-                        s.defaultPinHint,
-                        style: const TextStyle(fontSize: 11.5),
-                      ),
-                      value: settings.pinLockEnabled,
-                      onChanged: (val) async {
-                        if (!val && settings.pinLockEnabled) {
-                          final ok = await showAdminPinVerifyDialog(
-                            context,
-                            ref,
-                          );
-                          if (!ok) return;
-                        }
-                        await ref
-                            .read(appSettingsProvider.notifier)
-                            .setPinLockEnabled(val);
-                      },
-                    ),
                   ),
                 ],
               ),

@@ -53,7 +53,7 @@ class AppSettingsState {
     this.language = AppLanguage.tr,
     this.activeRole = UserRole.admin,
     this.isSessionUnlocked = false,
-    this.pinLockEnabled = false,
+    this.pinLockEnabled = true,
     this.subscriptionTier = SubscriptionTier.business,
     this.billingCycle = BillingCycle.yearly,
     this.companyProfile = const CompanyProfile(),
@@ -100,7 +100,7 @@ class AppSettingsNotifier extends Notifier<AppSettingsState> {
     final themeRaw = prefs.getString(_kTheme) ?? 'light';
     final langRaw = prefs.getString(_kLang) ?? 'tr';
     final roleRaw = prefs.getString(_kRole) ?? 'admin';
-    final pinEnabled = prefs.getBool(_kPinEnabled) ?? false;
+    const pinEnabled = true;
     final tierRaw = prefs.getString(_kSubTier) ?? 'business';
     final cycleRaw = prefs.getString(_kSubCycle) ?? 'yearly';
 

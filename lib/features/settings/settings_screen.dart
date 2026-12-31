@@ -381,15 +381,15 @@ class SettingsScreen extends ConsumerWidget {
           Card(
             child: Column(
               children: [
-                SwitchListTile.adaptive(
-                  secondary: const Icon(
+                ListTile(
+                  leading: const Icon(
                     Icons.shield_outlined,
-                    color: AppColors.primary,
+                    color: AppColors.emerald,
                   ),
                   title: Text(
                     s.trEn(
-                      'Açılışta Yönetici PIN Kilidi (SHA-256)',
-                      'Require Admin PIN on Launch (SHA-256)',
+                      'Yönetici Şifre Koruması Aktif (SHA-256)',
+                      'Admin PIN Protection Active (SHA-256)',
                     ),
                     style: const TextStyle(
                       fontWeight: FontWeight.w700,
@@ -398,21 +398,11 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   subtitle: Text(
                     s.trEn(
-                      'Tuzlu SHA-256 özetleme + 5 hatalı girişte 30 sn kilit koruması',
+                      'Tuzlu SHA-256 şifreleme + 5 hatalı girişte 30 sn kilit koruması',
                       'Salted SHA-256 digest + 30s brute-force lockout protection',
                     ),
                     style: const TextStyle(fontSize: 11.5),
                   ),
-                  value: settings.pinLockEnabled,
-                  onChanged: (val) async {
-                    if (!val) {
-                      final ok = await showAdminPinVerifyDialog(context, ref);
-                      if (!ok) return;
-                    }
-                    await ref
-                        .read(appSettingsProvider.notifier)
-                        .setPinLockEnabled(val);
-                  },
                 ),
                 const Divider(height: 1),
                 ListTile(
@@ -420,7 +410,7 @@ class SettingsScreen extends ConsumerWidget {
                   leading: const Icon(Icons.pin_outlined),
                   title: Text(
                     s.trEn(
-                      'Yönetici PIN Kodunu Değiştir',
+                      'Yönetici Şifresini (PIN) Değiştir',
                       'Change 4-Digit Admin PIN',
                     ),
                     style: const TextStyle(
@@ -593,7 +583,7 @@ class SettingsScreen extends ConsumerWidget {
                   dense: true,
                   leading: const Icon(Icons.verified_outlined, size: 19),
                   title: const Text(
-                    'VezneCepte v1.0.0 (Build 2)',
+                    'VezneCepte v1.0.0 (Build 3)',
                     style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5),
                   ),
                   subtitle: Text(

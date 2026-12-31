@@ -41,10 +41,10 @@ class AppStrings {
   String get quickDemoLogin =>
       trEn('Hızlı Giriş & Rol Seçimi', 'Quick Access & Role Selection');
   String get enterPinTitle =>
-      trEn('4 Haneli Yönetici PIN Kodu', '4-Digit Admin PIN');
+      trEn('Yönetici Şifresi (PIN)', 'Administrator PIN');
   String get defaultPinHint => trEn(
-        'Varsayılan Yönetici PIN: 1234',
-        'Default Admin PIN: 1234',
+        'Yönetici paneline devam etmek için 4 haneli şifrenizi girin.',
+        'Enter your 4-digit Administrator PIN to continue.',
       );
   String get invalidPin =>
       trEn('Hatalı PIN kodu girdiniz!', 'Incorrect PIN entered!');

@@ -56,9 +56,9 @@ void main() {
   });
 
   testWidgets(
-      'Welcome screen switches TR/EN and unlocks PIN-guarded Admin shell without lifecycle assertion',
+      'Welcome screen switches TR/EN and unlocks mandatory 1234 PIN-guarded Admin shell',
       (WidgetTester tester) async {
-    SharedPreferences.setMockInitialValues({'vc_pin_enabled': true});
+    SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     await SecurityService.ensureInitialized(prefs);
 
