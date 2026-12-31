@@ -368,7 +368,7 @@ class _PosScreenState extends ConsumerState<PosScreen> {
                     FilledButton.icon(
                       onPressed: _openScanner,
                       icon: const Icon(Icons.qr_code_scanner_rounded, size: 19),
-                      label: Text(s.trEn('Kamera / Simüle', 'Scan / Sim')),
+                      label: Text(s.trEn('Barkod Okut', 'Scan')),
                     ),
                   ],
                 ),
@@ -412,8 +412,8 @@ class _PosScreenState extends ConsumerState<PosScreen> {
                     icon: Icons.qr_code_scanner_rounded,
                     title: s.trEn('Sepetiniz Boş', 'Cart is Empty'),
                     subtitle: s.trEn(
-                      'Kamera ile barkod okutun, simülatörden örnek barkod seçin veya üstteki hızlı ürün butonlarına dokunun.',
-                      'Scan a barcode with camera, simulate a sample barcode, or tap any quick product chip above.',
+                      'Kamera ile barkod okutun, manuel barkod girin veya üstteki hızlı ürün butonlarına dokunun.',
+                      'Scan a barcode with camera, enter barcode manually, or tap any quick product chip above.',
                     ),
                     actionLabel: s.trEn(
                       'Barkod Okuyucuyu Aç',

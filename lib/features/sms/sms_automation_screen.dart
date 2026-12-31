@@ -114,8 +114,8 @@ class _SmsAutomationScreenState extends ConsumerState<SmsAutomationScreen>
     AppSnackBar.showSuccess(
       context,
       s.trEn(
-        'NetGSM / İleti Merkezi API üzerinden $sentCount adet SMS başarıyla iletildi!',
-        '$sentCount SMS messages dispatched via Commercial Bulk SMS API!',
+        '$sentCount alıcı için kişiselleştirilmiş SMS metinleri hazırlandı ve arşive kaydedildi!',
+        'Personalized SMS templates prepared and logged for $sentCount recipients!',
       ),
     );
   }
@@ -314,11 +314,11 @@ class _SmsAutomationScreenState extends ConsumerState<SmsAutomationScreen>
                                     campaignType: 'overdue',
                                     kvkkChecked: _overdueKvkkConfirmed,
                                   ),
-                          icon: const Icon(Icons.cloud_upload_outlined, size: 18),
+                          icon: const Icon(Icons.playlist_add_check_rounded, size: 18),
                           label: Text(
                             s.trEn(
-                              'Toplu SMS API Gönder (${selectedOverdueList.length})',
-                              'Send via Bulk API (${selectedOverdueList.length})',
+                              'Toplu Şablon Hazırla & Arşivle (${selectedOverdueList.length})',
+                              'Batch Prepare & Log (${selectedOverdueList.length})',
                             ),
                           ),
                         ),
@@ -466,8 +466,8 @@ class _SmsAutomationScreenState extends ConsumerState<SmsAutomationScreen>
                     icon: const Icon(Icons.campaign_rounded),
                     label: Text(
                       s.trEn(
-                        'Kampanyayı Toplu SMS API ile Gönder (${selectedCampaignList.length} Kişi)',
-                        'Launch Bulk SMS Campaign (${selectedCampaignList.length} Recipients)',
+                        'Kampanya Mesajlarını Hazırla & Arşivle (${selectedCampaignList.length} Kişi)',
+                        'Batch Prepare & Log Campaign (${selectedCampaignList.length} Recipients)',
                       ),
                     ),
                   ),
@@ -578,7 +578,7 @@ class _SmsAutomationScreenState extends ConsumerState<SmsAutomationScreen>
                                       StatusPill(
                                         label: log.channel == 'device_sms'
                                             ? s.trEn('Cihaz SMS', 'Device SMS')
-                                            : 'NetGSM API',
+                                            : s.trEn('Toplu Arşiv', 'Batch Log'),
                                         color: AppColors.emerald,
                                       ),
                                       const Spacer(),

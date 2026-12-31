@@ -9,21 +9,21 @@ enum SubscriptionTier {
         SubscriptionTier.business => 2,
       };
 
-  bool get isAtLeastPro => rank >= SubscriptionTier.pro.rank;
-  bool get isBusiness => this == SubscriptionTier.business;
+  bool get isAtLeastPro => true;
+  bool get isBusiness => true;
 
-  int? get maxProducts => this == SubscriptionTier.starter ? 15 : null;
-  int? get maxContacts => this == SubscriptionTier.starter ? 10 : null;
-  int? get maxAccounts => this == SubscriptionTier.business ? null : 4;
+  int? get maxProducts => null;
+  int? get maxContacts => null;
+  int? get maxAccounts => null;
 
-  // Feature Gates
-  bool get canUseChecksModule => isAtLeastPro;
-  bool get canGeneratePdf => isAtLeastPro;
-  bool get canUseSmsAutomation => isAtLeastPro;
-  bool get canUseAdvancedCharts => isAtLeastPro;
-  bool get canExportCsv => isBusiness;
-  bool get canManageMultiStaff => isBusiness;
-  bool get canAddUnlimitedAccounts => isBusiness;
+  // Feature Gates (v1.0: 100% Free Full Version — All Modules Unlocked)
+  bool get canUseChecksModule => true;
+  bool get canGeneratePdf => true;
+  bool get canUseSmsAutomation => true;
+  bool get canUseAdvancedCharts => true;
+  bool get canExportCsv => true;
+  bool get canManageMultiStaff => true;
+  bool get canAddUnlimitedAccounts => true;
 }
 
 enum BillingCycle { monthly, yearly }

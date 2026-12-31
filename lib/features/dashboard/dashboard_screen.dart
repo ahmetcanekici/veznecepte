@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers/app_settings_provider.dart';
-import '../../core/subscription/subscription_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/formatters.dart';
 import '../../core/widgets/common_widgets.dart';
@@ -41,12 +40,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isWide = MediaQuery.sizeOf(context).width >= 700;
 
-    final planLabel = switch (settings.subscriptionTier) {
-      SubscriptionTier.starter => 'STARTER',
-      SubscriptionTier.pro => 'PRO',
-      SubscriptionTier.business => 'BUSINESS',
-    };
-
     return Scaffold(
       appBar: AppBar(
         title: Row(
@@ -58,17 +51,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 s.appName,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            const SizedBox(width: 6),
-            GestureDetector(
-              onTap: () => PaywallGate.openPaywall(context),
-              child: StatusPill(
-                label: planLabel,
-                color: settings.subscriptionTier.isAtLeastPro
-                    ? AppColors.emerald
-                    : AppColors.amber,
-                icon: Icons.workspace_premium_rounded,
               ),
             ),
           ],

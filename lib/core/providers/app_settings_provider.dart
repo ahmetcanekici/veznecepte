@@ -54,7 +54,7 @@ class AppSettingsState {
     this.activeRole = UserRole.admin,
     this.isSessionUnlocked = false,
     this.pinLockEnabled = false,
-    this.subscriptionTier = SubscriptionTier.starter,
+    this.subscriptionTier = SubscriptionTier.business,
     this.billingCycle = BillingCycle.yearly,
     this.companyProfile = const CompanyProfile(),
   });
@@ -101,7 +101,7 @@ class AppSettingsNotifier extends Notifier<AppSettingsState> {
     final langRaw = prefs.getString(_kLang) ?? 'tr';
     final roleRaw = prefs.getString(_kRole) ?? 'admin';
     final pinEnabled = prefs.getBool(_kPinEnabled) ?? false;
-    final tierRaw = prefs.getString(_kSubTier) ?? 'starter';
+    final tierRaw = prefs.getString(_kSubTier) ?? 'business';
     final cycleRaw = prefs.getString(_kSubCycle) ?? 'yearly';
 
     final themeMode = switch (themeRaw) {
@@ -112,9 +112,9 @@ class AppSettingsNotifier extends Notifier<AppSettingsState> {
     final language = langRaw == 'en' ? AppLanguage.en : AppLanguage.tr;
     final role = roleRaw == 'staff' ? UserRole.staff : UserRole.admin;
     final tier = switch (tierRaw) {
-      'pro' => SubscriptionTier.pro,
-      'business' => SubscriptionTier.business,
-      _ => SubscriptionTier.starter,
+      'starter' => SubscriptionTier.business,
+      'pro' => SubscriptionTier.business,
+      _ => SubscriptionTier.business,
     };
     final cycle =
         cycleRaw == 'monthly' ? BillingCycle.monthly : BillingCycle.yearly;

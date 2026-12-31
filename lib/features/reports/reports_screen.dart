@@ -362,55 +362,10 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
-                            if (!settings.subscriptionTier.canUseAdvancedCharts)
-                              StatusPill(
-                                label: 'PRO',
-                                color: AppColors.primary,
-                                icon: Icons.lock_outline_rounded,
-                              ),
                           ],
                         ),
                         const SizedBox(height: 14),
-                        if (!settings.subscriptionTier.canUseAdvancedCharts)
-                          InkWell(
-                            onTap: () => PaywallGate.ensureProFeature(
-                              context,
-                              ref,
-                              featureNameTr: 'Gelişmiş Ürün Grafik Analitiği',
-                              featureNameEn: 'Advanced Product Chart Analytics',
-                            ),
-                            child: Container(
-                              padding: const EdgeInsets.all(18),
-                              decoration: BoxDecoration(
-                                color:
-                                    AppColors.primary.withValues(alpha: 0.08),
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              child: Row(
-                                children: [
-                                  const Icon(
-                                    Icons.bar_chart_rounded,
-                                    color: AppColors.primary,
-                                    size: 30,
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Text(
-                                      s.trEn(
-                                        'En çok satan ürünler grafik analizini açmak için dokunup Pro paketi demo olarak aktifleştirin.',
-                                        'Tap to unlock Top Products Bar Chart with Pro plan demo activation.',
-                                      ),
-                                      style: const TextStyle(
-                                        fontSize: 12.5,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          )
-                        else if (report.soldProducts.isEmpty)
+                        if (report.soldProducts.isEmpty)
                           Text(
                             s.trEn(
                               'Seçili aralıkta ürün satışı yok.',

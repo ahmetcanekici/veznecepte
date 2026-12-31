@@ -43,8 +43,8 @@ class AppStrings {
   String get enterPinTitle =>
       trEn('4 Haneli Yönetici PIN Kodu', '4-Digit Admin PIN');
   String get defaultPinHint => trEn(
-        'Varsayılan Demo PIN: 1234',
-        'Default Demo PIN: 1234',
+        'Varsayılan Yönetici PIN: 1234',
+        'Default Admin PIN: 1234',
       );
   String get invalidPin =>
       trEn('Hatalı PIN kodu girdiniz!', 'Incorrect PIN entered!');

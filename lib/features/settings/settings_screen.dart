@@ -5,14 +5,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../core/providers/app_settings_provider.dart';
 import '../../core/security/app_role.dart';
-import '../../core/subscription/subscription_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/common_widgets.dart';
 import '../../core/widgets/legal_docs_sheet.dart';
 import '../../data/repositories/erp_repository.dart';
 import '../../data/services/csv_export_service.dart';
 import '../schema/db_schema_screen.dart';
-import '../subscription/paywall_screen.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -128,12 +126,12 @@ class SettingsScreen extends ConsumerWidget {
       strings: s,
       confirmLabel: s.reset,
       title: s.trEn(
-        'Demo Verilerini Sıfırla & Yeniden Yükle',
-        'Reset & Reload Demo Data',
+        'Örnek Başlangıç Verilerini Yükle',
+        'Load Sample Starter Dataset',
       ),
       message: s.trEn(
         'Mevcut kayıtlar silinecek ve 15 ürün, 9 cari (vadesi geçmiş alacaklılar dahil), kasa/banka, fatura, çek ve SMS başlangıç verileri yeniden yüklenecektir.',
-        'All records will be reset to the initial rich demo dataset (15 products, 9 contacts, invoices, checks, accounts, and SMS logs).',
+        'All records will be reset to the initial starter dataset (15 products, 9 contacts, invoices, checks, accounts, and SMS logs).',
       ),
     );
     if (!confirm || !context.mounted) return;
@@ -148,8 +146,8 @@ class SettingsScreen extends ConsumerWidget {
       AppSnackBar.showSuccess(
         context,
         s.trEn(
-          'Demo verileri başarıyla sıfırlandı ve yeniden yüklendi!',
-          'Demo dataset reset and reloaded!',
+          'Örnek başlangıç verileri başarıyla yüklendi!',
+          'Sample starter dataset reloaded!',
         ),
       );
     }
@@ -199,12 +197,6 @@ class SettingsScreen extends ConsumerWidget {
     final settings = ref.watch(appSettingsProvider);
     final s = ref.watch(stringsProvider);
     final role = settings.activeRole;
-
-    final tierTitle = switch (settings.subscriptionTier) {
-      SubscriptionTier.starter => s.starterPlan,
-      SubscriptionTier.pro => s.proPlan,
-      SubscriptionTier.business => s.businessPlan,
-    };
 
     return Scaffold(
       appBar: AppBar(title: Text(s.navSettings)),
@@ -306,34 +298,6 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 14),
-
-          if (role.canManageSubscription) ...[
-            Card(
-              child: ListTile(
-                onTap: () => PaywallGate.openPaywall(context),
-                leading: const CircleAvatar(
-                  backgroundColor: Color(0x1F4F46E5),
-                  child: Icon(
-                    Icons.workspace_premium_rounded,
-                    color: AppColors.primary,
-                  ),
-                ),
-                title: Text(
-                  tierTitle,
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
-                subtitle: Text(
-                  s.trEn(
-                    'Paket limitlerini incelemek veya yükseltmek için dokunun',
-                    'Tap to inspect plan limits or activate Pro / Business',
-                  ),
-                  style: const TextStyle(fontSize: 12),
-                ),
-                trailing: const Icon(Icons.chevron_right_rounded),
-              ),
-            ),
-            const SizedBox(height: 14),
-          ],
 
           // Theme & Language Card
           Card(
@@ -540,8 +504,8 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   title: Text(
                     s.trEn(
-                      'Demo Verilerini Sıfırla / Yeniden Yükle',
-                      'Reset / Reload Demo Seed Data',
+                      'Örnek Başlangıç Verilerini Yükle',
+                      'Load Sample Starter Dataset',
                     ),
                     style: const TextStyle(
                       fontWeight: FontWeight.w700,
@@ -576,7 +540,7 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   subtitle: Text(
                     s.trEn(
-                      'Demo kayıtları silip boş bir ticari defter başlatır (PIN korumalı)',
+                      'Mevcut tüm kayıtları silip boş bir ticari defter başlatır (PIN korumalı)',
                       'Permanently deletes all records for live merchant onboarding',
                     ),
                     style: const TextStyle(fontSize: 11.8),
@@ -629,7 +593,7 @@ class SettingsScreen extends ConsumerWidget {
                   dense: true,
                   leading: const Icon(Icons.verified_outlined, size: 19),
                   title: const Text(
-                    'VezneCepte v1.0.0 (Build 1)',
+                    'VezneCepte v1.0.0 (Build 2)',
                     style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5),
                   ),
                   subtitle: Text(

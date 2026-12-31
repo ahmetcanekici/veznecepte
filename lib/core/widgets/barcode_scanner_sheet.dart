@@ -113,8 +113,8 @@ class _BarcodeScannerSheetState extends ConsumerState<BarcodeScannerSheet> {
                   child: Text(
                     widget.title ??
                         s.trEn(
-                          'Kamera Barkod Okuyucu & Simülatör',
-                          'Camera Barcode Scanner & Simulator',
+                          'Barkod Okuyucu & Hızlı Seçim',
+                          'Barcode Scanner & Quick Pick',
                         ),
                     style: const TextStyle(
                       fontSize: 16.5,
@@ -178,8 +178,8 @@ class _BarcodeScannerSheetState extends ConsumerState<BarcodeScannerSheet> {
                               const SizedBox(height: 8),
                               Text(
                                 s.trEn(
-                                  'Kamera Bulunamadı (Simülatör / Emülatör Modu)',
-                                  'No Camera Detected (Simulator / Emulator Mode)',
+                                  'Kamera Erişimi Kapalı veya Kullanılamıyor',
+                                  'Camera Unavailable — Use Manual or Quick Pick',
                                 ),
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
@@ -191,8 +191,8 @@ class _BarcodeScannerSheetState extends ConsumerState<BarcodeScannerSheet> {
                               const SizedBox(height: 4),
                               Text(
                                 s.trEn(
-                                  'Aşağıdaki örnek barkodlara dokunarak veya manuel barkod girerek anında test edebilirsiniz.',
-                                  'Tap any sample barcode chip below or enter a barcode manually to test.',
+                                  'Aşağıdaki kayıtlı ürün barkodlarına dokunarak veya manuel barkod girerek işlem yapabilirsiniz.',
+                                  'Tap any saved product barcode chip below or enter an EAN-13 barcode manually.',
                                 ),
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
@@ -263,8 +263,8 @@ class _BarcodeScannerSheetState extends ConsumerState<BarcodeScannerSheet> {
                 Expanded(
                   child: Text(
                     s.trEn(
-                      'Örnek Barkod Simüle Et (Tek Dokunuş)',
-                      'Simulate Sample Barcode (1-Tap)',
+                      'Kayıtlı Ürün Barkodları (Hızlı Seçim)',
+                      'Saved Product Barcodes (1-Tap Pick)',
                     ),
                     style: const TextStyle(
                       fontSize: 12.5,

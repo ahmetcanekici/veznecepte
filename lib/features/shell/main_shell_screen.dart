@@ -17,7 +17,6 @@ import '../reports/reports_screen.dart';
 import '../schema/db_schema_screen.dart';
 import '../settings/settings_screen.dart';
 import '../sms/sms_automation_screen.dart';
-import '../subscription/paywall_screen.dart';
 
 class MainShellScreen extends ConsumerStatefulWidget {
   const MainShellScreen({super.key});
@@ -131,7 +130,6 @@ class _AdminModulesHubScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(stringsProvider);
-    final tier = ref.watch(appSettingsProvider).subscriptionTier;
 
     final items = <({
       String title,
@@ -179,15 +177,8 @@ class _AdminModulesHubScreen extends ConsumerWidget {
         ),
         icon: Icons.request_quote_rounded,
         color: AppColors.violet,
-        badge: tier.canUseChecksModule ? null : 'PRO',
+        badge: null,
         onTap: () async {
-          final ok = await PaywallGate.ensureProFeature(
-            context,
-            ref,
-            featureNameTr: 'Çek & Senet Modülü',
-            featureNameEn: 'Checks & Promissory Notes',
-          );
-          if (!ok || !context.mounted) return;
           await Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const ChecksScreen()),
           );
@@ -211,20 +202,13 @@ class _AdminModulesHubScreen extends ConsumerWidget {
       (
         title: s.modSms,
         subtitle: s.trEn(
-          'Vadesi geçmiş alacak hatırlatma & toplu SMS API',
-          'Overdue payment reminders & bulk SMS API',
+          'Vadesi geçmiş alacak hatırlatma & SMS şablonları',
+          'Overdue payment reminders & SMS templates',
         ),
         icon: Icons.sms_rounded,
         color: AppColors.amber,
-        badge: tier.canUseSmsAutomation ? null : 'PRO',
+        badge: null,
         onTap: () async {
-          final ok = await PaywallGate.ensureProFeature(
-            context,
-            ref,
-            featureNameTr: 'SMS & Kampanya Otomasyonu',
-            featureNameEn: 'SMS & Campaign Automation',
-          );
-          if (!ok || !context.mounted) return;
           await Navigator.of(context).push(
             MaterialPageRoute<void>(
               builder: (_) => const SmsAutomationScreen(),
@@ -248,23 +232,10 @@ class _AdminModulesHubScreen extends ConsumerWidget {
         },
       ),
       (
-        title: s.modSubscription,
-        subtitle: s.trEn(
-          'Starter, Pro ve Business SaaS planları',
-          'Starter, Pro & Business SaaS plans',
-        ),
-        icon: Icons.workspace_premium_rounded,
-        color: AppColors.primaryDark,
-        badge: tier.name.toUpperCase(),
-        onTap: () async {
-          await PaywallGate.openPaywall(context);
-        },
-      ),
-      (
         title: s.navSettings,
         subtitle: s.trEn(
-          'Tema, TR/EN dil, PIN kilidi, rol geçişi & veri sıfırlama',
-          'Theme, TR/EN language, PIN lock, role switch & reset',
+          'Tema, TR/EN dil, PIN kilidi, rol geçişi & veri yönetimi',
+          'Theme, TR/EN language, PIN lock, role switch & data tools',
         ),
         icon: Icons.settings_rounded,
         color: AppColors.lightSubtext,
